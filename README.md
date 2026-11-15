@@ -1,8 +1,32 @@
 # SC-ROI-Forge
 
-面向 **Star Citizen** 的 ROI（Region of Interest）可视化标定工具。
+**给 OCR / 视觉辅助软件用的 ROI 设计工具**：在游戏或应用截图上自己画兴趣区（Region of Interest），标定标签与颜色，再导出下游程序可直接消费的 **JSON**（以及 CSV / Excel / 标注图打包）。
 
-本项目从 Star Citizen HUD Overlay 的开发实践中获得启发，聚焦**屏幕画面**上关键 HUD / 界面区域的兴趣区标定与可视化，主要为后续 **OCR**、模板匹配、目标检测等**纯视觉方案**提供可复用的标定基础。
+它解决的问题很具体：做 HUD 识别、库存 OCR、overlay 叠加时，坐标框往往要反复试、很难跨分辨率复用。SC-ROI-Forge 让你在画面上把框画准，一次导出标准化标定包，供自己的 OCR / 检测 / overlay 管线使用——**只处理屏幕像素，不碰游戏内存**。
+
+典型场景示意（以 Star Citizen 库存界面为例）：
+
+<p align="center">
+  <img src="docs/assets/hud-screenshot-example.jpg" alt="示例 HUD / 库存截图" width="720" />
+</p>
+
+<p align="center"><em>导入截图后，在画布上框选需要识别的区域</em></p>
+
+<p align="center">
+  <img src="docs/assets/roi-annotated-example.jpg" alt="标定后的 ROI 标注示例" width="720" />
+</p>
+
+<p align="center"><em>为每个 ROI 命名（如 <code>bag</code>、<code>item_1</code>、<code>text_1</code>、<code>cell_count</code>），颜色便于区分重叠区域</em></p>
+
+导出结果是标准 JSON：含画幅、`norm`（0..1 归一化坐标）以及按 **1K / 2K / 4K** 换算好的像素框，例如：
+
+<p align="center">
+  <img src="docs/assets/export-json-example.png" alt="导出 JSON 示例" width="560" />
+</p>
+
+要点：`norm` 是真源；换分辨率时按同一画幅等比例放大，布局不混用不同宽高比。
+
+本项目从 Star Citizen HUD Overlay 实践中获得启发，同样适用于其它需要「截图 → 标定 → 导出坐标」的纯视觉工作流。
 
 ## 合规边界（重要）
 
@@ -24,13 +48,13 @@
 
 所有输入均为**图像 / 视频帧**；所有输出均为标定与可视化产物。导出的标准包中 `compliance` 字段固定为 `"vision_only"`。
 
-## 目标
+## 能做什么
 
-- 在游戏截图或屏幕画面上标定 ROI 区域（导入 / 粘贴）
-- **锁定画幅比例**（16:9 / 16:10 / 21:9 等）：可从截图自动识别，也可手动覆盖；不同比例对应不同 UI 布局，**不可混用**
-- 在同一锁定比例下，对 **1K / 2K / 4K** 做**等比例缩放**导出（布局不变，仅分辨率变密）
-- Konva 画布手动画框、移动、撤销；可选 LangGraph AI 粗标后再精修
-- 为下游 OCR / overlay 管线输出带 `norm` 与分档 `px` 的标准 JSON
+- 导入 / 粘贴截图，在画布上**自己设计** ROI（移动、缩放、标签、分类、颜色）
+- **锁定画幅比例**（16:9 / 16:10 / 21:9 等）：可自动识别或手动指定；不同比例布局不可混用
+- 同一画幅下导出 **1K / 2K / 4K** 等比例像素坐标（布局不变，只变分辨率）
+- 可选云端视觉 AI 粗标，再人工精修；无 Key 也可全程手动画框
+- 一键导出 ZIP：`calibration.json` + CSV / Excel + 带框标注图，方便接到 OCR 或其它视觉辅助软件
 
 **文档：**
 
