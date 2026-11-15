@@ -1,0 +1,11 @@
+**/node_modules
+**/.venv
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.git
+**/src-tauri/target
+**/.worktrees
+**/.superpowers
+**/dist/windows-user-pack
+*.log

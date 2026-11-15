@@ -7,7 +7,8 @@ COPY apps/web apps/web
 
 WORKDIR /repo/apps/web
 
-RUN npm ci && npm run build
+# lockfile may omit optional platform binaries; install resolves them in-image
+RUN npm install && npm run build
 
 FROM nginx:1.27-alpine
 
