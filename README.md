@@ -187,3 +187,7 @@ Star Citizen 的座舱与 HUD 信息密度高、布局随模式变化。SC-ROI-F
 ## 状态
 
 MVP 骨架已就位：共享 schema、Web 画布、API 导出预览与可选 Agent、Docker 与 Tauri 壳；功能与文档随迭代继续完善。
+
+## License
+
+[MIT](LICENSE) © 2026 Frank Xiong

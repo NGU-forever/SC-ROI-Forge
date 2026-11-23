@@ -1,6 +1,7 @@
 {
   "name": "sc-roi-forge",
   "private": true,
+  "license": "MIT",
   "workspaces": [
     "apps/web",
     "apps/desktop",
